@@ -16,7 +16,7 @@ class ManifestContract(unittest.TestCase):
         )
         self.assertEqual(manifest.get('requirements', []), [])
         self.assertEqual(manifest['dependencies'], ['http'])
-        self.assertEqual(manifest['version'], '2026.2.4+receipt.1')
+        self.assertEqual(manifest['version'], '2026.2.5')
         from awesomeversion import AwesomeVersion
 
         self.assertGreater(

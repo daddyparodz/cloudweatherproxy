@@ -3,7 +3,7 @@
 from enum import Enum
 import logging
 from aiohttp import web, TCPConnector, ClientSession, ClientResponse
-from urllib.parse import parse_qsl, urlencode
+from urllib.parse import urlencode
 from aiohttp.resolver import AsyncResolver
 
 _LOGGER = logging.getLogger(__name__)
@@ -39,7 +39,7 @@ class CloudWeatherProxy:
             raise web.HTTPBadRequest(
                 text="Missing query string for Wunderground request")
 
-        pairs = parse_qsl(request.query_string, keep_blank_values=True)
+        pairs = list(request.query.items())
         query_string = urlencode(pairs, doseq=True)
 
         url = (
@@ -63,7 +63,7 @@ class CloudWeatherProxy:
 
         url = f"https://api.weathercloud.net{new_path}"
         if request.query_string:
-            pairs = parse_qsl(request.query_string, keep_blank_values=True)
+            pairs = list(request.query.items())
             query_string = urlencode(pairs, doseq=True)
             url = f"{url}?{query_string}"
         _LOGGER.debug("Forwarding WeatherCloud data")

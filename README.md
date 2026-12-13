@@ -36,6 +36,7 @@ selects `sensor_source: combined`. It requires the existing numeric physical
 station address binding; only traffic verified against that address can contribute.
 Use the existing trusted-proxy setting only for an explicitly trusted single hop.
 The two cloud-forwarding switches remain independent of sensor selection.
+Forwarding preserves decoded query values, including literal percent sequences, duplicate keys, and blank values.
 
 Fixed owners (see `source.py`) never change on packet arrival, missing fields or
 expiry:
